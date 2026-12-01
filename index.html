@@ -153,6 +153,7 @@ p { margin: 0; }
 .liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .liste li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; }
 .liste li::before { content: ""; height: 1.5px; width: 14px; background: var(--cuivre); margin-top: .8em; }
+.carte.fonce .etiquette::before { background: var(--cuivre-clair); }
 .carte.fonce .liste li::before, .sombre .liste li::before { background: var(--cuivre-clair); }
 .publics { display: grid; gap: 14px; }
 .public { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px; border-radius: 14px; background: var(--canard-2); }
@@ -403,6 +404,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
         </article>
         <div class="colonne" aria-hidden="true"></div>
         <article class="carte fonce">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=900&h=506&q=75" alt="Une coach en échange avec une jeune femme" loading="lazy"></div>
           <span class="etiquette" style="color:var(--cuivre-clair)">En parallèle, à l'extérieur</span>
           <h3>Un autre talent, qui n'a pas accès au coaching : un transformateur de trajectoires et de société</h3>
           <div class="publics">
