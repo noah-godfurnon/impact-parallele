@@ -7,9 +7,17 @@
 <meta name="description" content="Impact Parallèle, cabinet de coaching Executive à impact positif : pour chaque coaching dans votre entreprise, un talent accompagné en parallèle.">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>Impact Parallèle</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Impact Parallèle · Coaching Executive à impact positif">
+<meta property="og:description" content="Pour chaque coaching mené dans votre entreprise, nous accompagnons en parallèle un talent qui n'a pas accès au coaching.">
+<meta property="og:image" content="https://noah-godfurnon.github.io/impact-parallele/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap">
 <style>
 /* Mise en page : deux colonnes qui avancent côte à côte (« Dans l'entreprise » / « En parallèle »),
    reliées par les deux lignes du logo. Des visages partout : l'équipe dès le haut de page. */
@@ -23,7 +31,7 @@
   --encre: #1E2B2D;
   --gris: #5B6B6C;
   --blanc: #FFFFFF;
-  --f-titre: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-titre: "Playfair Display", Georgia, serif;
   --f-texte: "Jost", "Avenir Next", "Avenir", "Segoe UI", sans-serif;
   --mesure: 1160px;
   color-scheme: light;
@@ -81,13 +89,13 @@ p { margin: 0; }
 /* Ouverture : texte + deux portraits en parallèle */
 .hero { padding-block: clamp(56px, 8vw, 104px); overflow: hidden; }
 .hero .in { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(32px, 5vw, 64px); }
-.hero h1 { font-size: clamp(40px, 5.6vw, 72px); font-style: italic; }
+.hero h1 { font-size: clamp(38px, 5vw, 64px); }
 .hero h1 em { font-style: normal; color: var(--cuivre-clair); }
 .hero .texte { display: grid; gap: 28px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .coachs { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .avatars { display: flex; }
-.avatars img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid var(--canard); margin-left: -12px; filter: grayscale(1); }
+.avatars img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid var(--canard); margin-left: -12px; object-position: 50% 18%; }
 .avatars img:first-child { margin-left: 0; }
 .coachs p { font-size: 15px; color: var(--sable); line-height: 1.4; }
 .coachs b { color: var(--creme); font-weight: 500; }
@@ -104,8 +112,7 @@ p { margin: 0; }
 .equipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .membre { display: grid; gap: 12px; align-content: start; }
 .membre .photo { aspect-ratio: 4/5; }
-.membre img { filter: grayscale(1) contrast(1.03); transition: filter .4s ease; }
-.membre:hover img { filter: grayscale(0); }
+.membre img { object-position: 50% 20%; }
 .membre h3 { font-size: 21px; }
 .membre p { font-size: 14px; color: var(--gris); line-height: 1.45; }
 .certif { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -238,27 +245,92 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 .pied p { font-size: 14px; }
 .pied a { color: var(--cuivre-clair); }
 
-/* Charte graphique */
-.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; }
-.teinte { border-radius: 14px; overflow: hidden; background: var(--blanc); border: 1px solid var(--sable); display: grid; }
-.teinte .echant { height: 110px; }
-.teinte div:last-child { padding: 14px 16px; display: grid; gap: 4px; }
-.teinte b { font-weight: 600; }
-.teinte code { font: 500 14px/1.3 ui-monospace, "SF Mono", Menlo, monospace; color: var(--gris); }
-.teinte button { justify-self: start; margin-top: 6px; font: 500 13px var(--f-texte); color: var(--canard); background: var(--creme); border: 1px solid var(--sable); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-.logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.logos figure { margin: 0; border-radius: 14px; padding: 40px 28px; display: grid; place-items: center; gap: 18px; border: 1px solid var(--sable); }
-.logos figure img { width: min(100%, 360px); height: auto; }
-.logos figcaption { font-size: 14px; }
-.types, .regles { display: grid; gap: 16px; }
-.types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.regles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.type, .regle { background: var(--blanc); border-radius: 14px; padding: 24px; display: grid; gap: 10px; align-content: start; border: 1px solid var(--sable); }
-.type .ex1 { font: 400 52px/1 var(--f-titre); color: var(--canard); }
-.type .ex2 { font: 500 15px var(--f-texte); letter-spacing: .32em; text-transform: uppercase; color: var(--cuivre); }
-.type p, .regle p { color: var(--gris); font-size: 15px; }
-.regle h3 { font-size: 20px; }
-@media (max-width: 760px) { .logos, .types, .regles { grid-template-columns: 1fr; } }
+
+/* Photo de groupe */
+.groupe { margin: 0 0 8px; display: grid; gap: 14px; }
+.groupe .photo { aspect-ratio: 1344/941; max-height: 640px; border-radius: 22px; }
+.groupe .photo img { object-position: 50% 30%; }
+.groupe figcaption { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; color: var(--sable); font-size: 15px; }
+@media (min-width: 900px) { .groupe .photo { aspect-ratio: 16/8; } }
+
+/* Exemples fictifs (à remplacer avant publication) */
+.exemple { display: inline-flex; align-self: start; justify-self: start; font: 600 11px/1 var(--f-texte); letter-spacing: .14em; text-transform: uppercase; color: #8A4B12; background: #F7E3C6; border: 1px dashed #C98A45; padding: 6px 10px; border-radius: 999px; }
+.tete.centre .exemple { justify-self: center; }
+
+/* Fiches des coachs */
+button.membre { all: unset; cursor: pointer; display: grid; gap: 12px; align-content: start; border-radius: 18px; }
+button.membre:focus-visible { outline: 2px solid var(--cuivre); outline-offset: 6px; }
+button.membre .photo img { transition: transform .5s ease; }
+button.membre:hover .photo img { transform: scale(1.04); }
+.voir { font: 500 14px var(--f-texte); color: var(--cuivre); }
+dialog { border: 0; padding: 0; border-radius: 22px; max-width: min(860px, calc(100vw - 32px)); width: 100%; background: var(--creme); color: var(--encre); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); }
+dialog::backdrop { background: rgba(14,42,45,.6); backdrop-filter: blur(3px); }
+.fiche { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.fiche .photo { border-radius: 0; min-height: 100%; aspect-ratio: 4/5; }
+.fiche .corps { padding: clamp(24px, 4vw, 40px); display: grid; gap: 16px; align-content: start; }
+.fiche h3 { font-size: 32px; }
+.fiche .role { color: var(--gris); }
+.fiche blockquote { margin: 0; font: 400 19px/1.45 var(--f-titre); font-style: italic; color: var(--canard); }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.fermer { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: var(--canard); font-size: 22px; cursor: pointer; }
+@media (max-width: 700px) { .fiche { grid-template-columns: 1fr; } .fiche .photo { aspect-ratio: 16/11; } }
+
+/* Chiffres */
+.compteurs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.compteur { display: grid; gap: 6px; }
+.compteur b { font: 400 clamp(44px, 5vw, 64px)/1 var(--f-titre); color: var(--cuivre-clair); font-variant-numeric: lining-nums; }
+.compteur span { color: var(--sable); font-size: 15px; }
+@media (max-width: 760px) { .compteurs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Histoire en duo */
+.histoire { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: stretch; }
+.recit { display: grid; gap: 14px; align-content: start; padding: 28px; border-radius: 18px; background: var(--blanc); box-shadow: 0 12px 32px -18px rgba(20,54,58,.22); }
+.recit .qui { display: flex; align-items: center; gap: 14px; }
+.recit .qui img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.recit .qui b { display: block; font: 400 21px/1.2 var(--f-titre); color: var(--canard); }
+.recit .qui span { font-size: 14px; color: var(--gris); }
+.recit ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.recit li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; font-size: 15.5px; }
+.recit li i { font-style: normal; font: 600 12px/1.6 var(--f-texte); letter-spacing: .08em; text-transform: uppercase; color: var(--cuivre); }
+.rencontre { text-align: center; font: 400 21px/1.4 var(--f-titre); color: var(--canard); max-width: 40ch; margin-inline: auto; }
+@media (max-width: 760px) { .histoire { grid-template-columns: 1fr; gap: 0; } .histoire .colonne { height: 40px; } }
+
+/* Témoignages */
+.temoignages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.temoignage { margin: 0; padding: 28px; border-radius: 18px; background: var(--canard-2); display: grid; gap: 18px; align-content: space-between; }
+.temoignage blockquote { margin: 0; font: 400 19px/1.5 var(--f-titre); color: var(--creme); }
+.temoignage blockquote::before { content: "« "; color: var(--cuivre-clair); }
+.temoignage blockquote::after { content: " »"; color: var(--cuivre-clair); }
+.temoignage figcaption { display: flex; align-items: center; gap: 12px; }
+.temoignage figcaption span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--cuivre-clair); color: var(--canard); font-weight: 600; }
+.temoignage figcaption b { display: block; color: var(--creme); font-weight: 500; }
+.temoignage figcaption small { color: var(--sable); font-size: 14px; }
+@media (max-width: 900px) { .temoignages { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.faq { display: grid; gap: 12px; max-width: 860px; }
+.faq details { background: var(--blanc); border-radius: 14px; padding: 0 22px; border: 1px solid #E5DACB; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; position: relative; font: 400 20px/1.35 var(--f-titre); color: var(--canard); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 16px; font: 400 26px var(--f-texte); color: var(--cuivre); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 20px; color: var(--encre); max-width: 70ch; }
+
+/* Réservation d'un appel */
+.agenda { padding: clamp(24px, 4vw, 40px); display: grid; gap: 20px; position: relative; }
+.agenda h3 { font-size: 30px; }
+.choix-coach { display: flex; flex-wrap: wrap; gap: 10px; }
+.choix-coach button { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid #D8CCBD; background: var(--blanc); font: 500 15px var(--f-texte); color: var(--encre); cursor: pointer; }
+.choix-coach button img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.choix-coach button[aria-pressed="true"] { background: var(--canard); color: var(--creme); border-color: var(--canard); }
+.jours { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.jour { display: grid; gap: 6px; align-content: start; }
+.jour b { font-size: 14px; color: var(--canard); text-transform: capitalize; }
+.jour button { padding: 9px; border-radius: 10px; border: 1px solid #D8CCBD; background: var(--blanc); font: 500 14px var(--f-texte); cursor: pointer; color: var(--encre); }
+.jour button:hover { border-color: var(--cuivre); }
+.confirmation { padding: 16px; border-radius: 12px; background: #F7E3C6; color: #6B3A0E; font-size: 15px; }
+.appel { display: grid; gap: 12px; padding: 18px; border-radius: 14px; background: var(--canard-2); }
+.appel p { color: var(--sable); font-size: 15px; }
 </style>
 </head>
 <body>
@@ -270,7 +342,8 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
       <a href="#accueil" data-ancre="equipe">L'équipe</a>
       <a href="#accueil" data-ancre="approche">L'approche</a>
       <a href="#accueil" data-ancre="dispositif">Le dispositif</a>
-      <a href="#charte" data-lien="charte">Charte graphique</a>
+      <a href="#accueil" data-ancre="temoignages">Témoignages</a>
+      <a href="#accueil" data-ancre="faq">FAQ</a>
     </nav>
     <a class="bouton b-cuivre" href="#accueil" data-ancre="devis">Demander un devis</a>
   </div>
@@ -286,7 +359,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
         <p class="chapo">Nous accompagnons vos dirigeants, managers et talents. Et pour chaque coaching mené dans votre entreprise, nous accompagnons en parallèle un talent qui n'y a pas accès.</p>
         <div class="actions">
           <a class="bouton b-cuivre" href="#accueil" data-ancre="devis">Demander un devis</a>
-          <a class="bouton b-ligne" href="#accueil" data-ancre="equipe">Rencontrer l'équipe</a>
+          <button class="bouton b-ligne" type="button" data-agenda>Réserver un appel découverte</button>
         </div>
         <a class="coachs" href="#accueil" data-ancre="equipe" style="text-decoration:none">
           <span class="avatars" aria-hidden="true">
@@ -297,11 +370,11 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
       </div>
       <div class="duo-photos">
         <figure>
-          <div class="photo"><img src="https://images.unsplash.com/photo-1714974528703-e5ad41abc259?auto=format&fit=crop&w=700&h=930&q=75" alt="Une dirigeante en séance de coaching dans son bureau" style="object-position:70% 50%"></div>
+          <div class="photo"><img src="img/dirigeante-seance.jpg" alt="Une dirigeante en séance de coaching dans son bureau" style="object-position:70% 50%"></div>
           <figcaption>Dans l'entreprise</figcaption>
         </figure>
         <figure>
-          <div class="photo"><img src="https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?auto=format&fit=crop&w=700&h=930&q=75" alt="Un jeune talent souriant"></div>
+          <div class="photo"><img src="img/jeune-talent.jpg" alt="Un jeune talent souriant"></div>
           <figcaption>En parallèle</figcaption>
         </figure>
         <svg class="lignes trace" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
@@ -321,17 +394,30 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
         <p class="chapo">15 à 25 ans d'expérience à des postes de direction (direction générale, ventes, marketing, communication, RH…) et l'impact positif pour boussole commune.</p>
       </div>
       <div class="equipe">
-        <div class="membre"><div class="photo"><img src="img/nathalie.jpg" alt="Portrait de Nathalie Filippi" width="480" height="480"></div><h3>Nathalie Filippi</h3><p>Co-fondatrice · Managing Partner, Heddo Consulting</p></div>
-        <div class="membre"><div class="photo"><img src="img/jeanmi.jpg" alt="Portrait de Jean-Mi Godfurnon" width="480" height="480"></div><h3>Jean-Mi Godfurnon</h3><p>Co-fondateur · Global Head, International Premium Brands, Nestlé Waters</p></div>
-        <div class="membre"><div class="photo"><img src="img/marine.jpg" alt="Portrait de Marine Gacoin" width="480" height="480"></div><h3>Marine Gacoin</h3><p>Co-fondatrice · Directrice et consultante RH, Alternatives RH</p></div>
-        <div class="membre"><div class="photo"><img src="img/nicolas.jpg" alt="Portrait de Nicolas Godel" width="480" height="480"></div><h3>Nicolas Godel</h3><p>Co-fondateur · International Management Trainer &amp; Executive Coach</p></div>
-        <div class="membre"><div class="photo"><img src="img/virginie.jpg" alt="Portrait de Virginie Millet" width="480" height="480"></div><h3>Virginie Millet</h3><p>Co-fondatrice · Dirigeante, VM Coaching &amp; Conseil</p></div>
+        <button class="membre" type="button" data-coach="0"><div class="photo"><img src="img/nathalie.jpg" alt="Portrait de Nathalie Filippi" width="800" height="1000"></div><h3>Nathalie Filippi</h3><p>Co-fondatrice · Managing Partner, Heddo Consulting</p><span class="voir">Voir sa fiche →</span></button>
+        <button class="membre" type="button" data-coach="1"><div class="photo"><img src="img/jeanmi.jpg" alt="Portrait de Jean-Mi Godfurnon" width="800" height="1000"></div><h3>Jean-Mi Godfurnon</h3><p>Co-fondateur · Global Head, International Premium Brands, Nestlé Waters</p><span class="voir">Voir sa fiche →</span></button>
+        <button class="membre" type="button" data-coach="2"><div class="photo"><img src="img/marine.jpg" alt="Portrait de Marine Gacoin" width="800" height="1000"></div><h3>Marine Gacoin</h3><p>Co-fondatrice · Directrice et consultante RH, Alternatives RH</p><span class="voir">Voir sa fiche →</span></button>
+        <button class="membre" type="button" data-coach="3"><div class="photo"><img src="img/nicolas.jpg" alt="Portrait de Nicolas Godel" width="800" height="1000"></div><h3>Nicolas Godel</h3><p>Co-fondateur · International Management Trainer &amp; Executive Coach</p><span class="voir">Voir sa fiche →</span></button>
+        <button class="membre" type="button" data-coach="4"><div class="photo"><img src="img/virginie.jpg" alt="Portrait de Virginie Millet" width="800" height="1000"></div><h3>Virginie Millet</h3><p>Co-fondatrice · Dirigeante, VM Coaching &amp; Conseil</p><span class="voir">Voir sa fiche →</span></button>
       </div>
       <div class="certif">
         <span class="puce">Certifiés Executive Coach HEC Paris</span>
         <span class="puce">Approche systémique (Palo Alto)</span>
         <span class="puce">Approche narrative</span>
         <span class="puce">Analyse transactionnelle</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chiffres (exemple) -->
+  <section class="bande sombre" aria-labelledby="titre-chiffres" style="padding-block:clamp(48px,6vw,72px)">
+    <div class="in" style="gap:28px">
+      <div class="tete"><span class="exemple">Chiffres d'exemple, à remplacer</span><h2 class="h2" id="titre-chiffres" style="font-size:clamp(26px,3vw,34px)">Impact Parallèle en chiffres</h2></div>
+      <div class="compteurs">
+        <div class="compteur"><b>48</b><span>coachings Executive menés</span></div>
+        <div class="compteur"><b>48</b><span>talents accompagnés en parallèle</span></div>
+        <div class="compteur"><b>17</b><span>entreprises clientes</span></div>
+        <div class="compteur"><b>96&nbsp;%</b><span>des coachés recommandent l'accompagnement</span></div>
       </div>
     </div>
   </section>
@@ -349,14 +435,14 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
       </div>
       <div class="voies">
         <div class="voie">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1758518730162-09a142505bfd?auto=format&fit=crop&w=900&h=675&q=75" alt="Séance de coaching entre une coach et un dirigeant" loading="lazy"></div>
+          <div class="photo"><img src="img/coaching-dirigeant.jpg" alt="Séance de coaching entre une coach et un dirigeant" loading="lazy"></div>
           <span class="etiquette">Au sein de votre entreprise</span>
           <h3>Votre dirigeant, manager ou talent</h3>
           <p>Nous l'accompagnons sur les problématiques professionnelles que vous avez identifiées ensemble.</p>
         </div>
         <div class="colonne" aria-hidden="true"></div>
         <div class="voie b">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&w=900&h=675&q=75" alt="Deux femmes en conversation d'accompagnement" loading="lazy"></div>
+          <div class="photo"><img src="img/accompagnement-duo.jpg" alt="Deux femmes en conversation d'accompagnement" loading="lazy"></div>
           <span class="etiquette">En parallèle, à l'extérieur</span>
           <h3>Un talent sans accès au coaching</h3>
           <p>Nous l'accompagnons sur les problématiques qu'il identifie lui-même. Si elles le souhaitent, les deux personnes peuvent se rencontrer.</p>
@@ -390,7 +476,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
       </div>
       <div class="voies">
         <article class="carte">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1683208231012-0995e510b219?auto=format&fit=crop&w=900&h=506&q=75" alt="Une coach en échange avec un manager" loading="lazy"></div>
+          <div class="photo"><img src="img/coach-manager.jpg" alt="Une coach en échange avec un manager" loading="lazy"></div>
           <span class="etiquette">Dans votre entreprise</span>
           <h3>Executive coaching de vos dirigeants, managers et talents, en individuel ou en collectif</h3>
           <ul class="liste">
@@ -404,21 +490,52 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
         </article>
         <div class="colonne" aria-hidden="true"></div>
         <article class="carte fonce">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=900&h=506&q=75" alt="Une coach en échange avec une jeune femme" loading="lazy"></div>
+          <div class="photo"><img src="img/coach-jeune.jpg" alt="Une coach en échange avec une jeune femme" loading="lazy"></div>
           <span class="etiquette" style="color:var(--cuivre-clair)">En parallèle, à l'extérieur</span>
           <h3>Un autre talent, qui n'a pas accès au coaching : un transformateur de trajectoires et de société</h3>
           <div class="publics">
             <div class="public">
-              <img src="https://images.unsplash.com/photo-1573496799515-eebbb63814f2?auto=format&fit=crop&w=180&h=180&q=75&crop=faces" alt="Une jeune femme souriante" loading="lazy">
+              <img src="img/jeune-femme.jpg" alt="Une jeune femme souriante" loading="lazy">
               <div><b>De jeunes talents</b><span>issus de milieux défavorisés</span></div>
             </div>
             <div class="public">
-              <img src="https://images.unsplash.com/photo-1758612898691-afe3e1d08a0a?auto=format&fit=crop&w=180&h=180&q=75&crop=faces" alt="Un homme senior souriant devant son ordinateur" loading="lazy">
+              <img src="img/senior.jpg" alt="Un homme senior souriant devant son ordinateur" loading="lazy">
               <div><b>Des seniors</b><span>avec un projet de reconversion</span></div>
             </div>
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- Histoire en duo (exemple) -->
+  <section class="bande" aria-labelledby="titre-histoire">
+    <div class="in">
+      <div class="tete centre">
+        <span class="exemple">Histoire d'exemple, prénoms fictifs</span>
+        <p class="surtitre">Une histoire en parallèle</p>
+        <h2 class="h2" id="titre-histoire">Pendant que Claire prenait son nouveau poste, Sofiane lançait son entreprise</h2>
+      </div>
+      <div class="histoire">
+        <div class="recit">
+          <div class="qui"><img src="img/coaching-dirigeant.jpg" alt="" style="object-position:70% 40%"><div><b>Claire, 44 ans</b><span>Nouvelle directrice commerciale, groupe agroalimentaire</span></div></div>
+          <ol>
+            <li><i>Mois 1</i><span>Réunion tripartite avec sa DRH : objectif, réussir sa prise de poste et fédérer une équipe de 60 personnes.</span></li>
+            <li><i>Mois 2-4</i><span>Six séances sur sa posture de leader et la gestion d'un conflit hérité.</span></li>
+            <li><i>Mois 5</i><span>Clôture : son équipe a retrouvé un cap commun.</span></li>
+          </ol>
+        </div>
+        <div class="colonne" aria-hidden="true"></div>
+        <div class="recit">
+          <div class="qui"><img src="img/jeune-talent.jpg" alt="" style="object-position:50% 25%"><div><b>Sofiane, 23 ans</b><span>Jeune entrepreneur, rencontré via une association partenaire</span></div></div>
+          <ol>
+            <li><i>Mois 1</i><span>Entretien découverte : il veut lancer son entreprise de rénovation, mais doute de lui.</span></li>
+            <li><i>Mois 2-4</i><span>Trois séances pour clarifier son projet et oser démarcher ses premiers clients.</span></li>
+            <li><i>Mois 5</i><span>Son entreprise est créée, il a signé ses deux premiers chantiers.</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="rencontre">À la fin de l'accompagnement, Claire et Sofiane se sont rencontrés. Elle l'aide aujourd'hui à développer son réseau.</p>
     </div>
   </section>
 
@@ -471,7 +588,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
         <h2 class="h2" id="titre-impact">Un impact démultiplié, dedans comme dehors</h2>
       </div>
       <div class="impact-visuel">
-        <div class="photo"><img src="https://images.unsplash.com/photo-1542323228-002ac256e7b8?auto=format&fit=crop&w=900&h=1100&q=75" alt="Des mains rassemblées au centre d'un cercle de personnes" loading="lazy"></div>
+        <div class="photo"><img src="img/mains-cercle.jpg" alt="Des mains rassemblées au centre d'un cercle de personnes" loading="lazy"></div>
         <div class="impacts">
           <div class="impact">
             <h3>Un impact interne décuplé</h3>
@@ -500,6 +617,31 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
     </div>
   </section>
 
+  <!-- Témoignages (exemple) -->
+  <section class="bande sombre" id="temoignages" aria-labelledby="titre-temoignages">
+    <div class="in">
+      <div class="tete">
+        <span class="exemple">Témoignages d'exemple, à remplacer par de vrais</span>
+        <p class="surtitre">Ils en parlent</p>
+        <h2 class="h2" id="titre-temoignages">Ce qu'en disent les personnes accompagnées</h2>
+      </div>
+      <div class="temoignages">
+        <figure class="temoignage">
+          <blockquote>Nos managers en reviennent avec plus de clarté, et l'accompagnement en parallèle a donné un vrai sens à notre budget formation.</blockquote>
+          <figcaption><span aria-hidden="true">SL</span><div><b>Sophie L.</b><small>DRH, groupe industriel</small></div></figcaption>
+        </figure>
+        <figure class="temoignage">
+          <blockquote>Je suis arrivée pour une prise de poste, je suis repartie avec une autre façon de diriger. Et savoir qu'un jeune était accompagné en même temps m'a beaucoup touchée.</blockquote>
+          <figcaption><span aria-hidden="true">CM</span><div><b>Claire M.</b><small>Directrice commerciale</small></div></figcaption>
+        </figure>
+        <figure class="temoignage">
+          <blockquote>Personne ne m'avait jamais posé ces questions. Trois séances m'ont suffi pour me lancer.</blockquote>
+          <figcaption><span aria-hidden="true">S</span><div><b>Sofiane</b><small>Jeune entrepreneur, accompagné en parallèle</small></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- Partenaires -->
   <section class="bande sable" aria-labelledby="titre-partenaires">
     <div class="in">
@@ -517,9 +659,33 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section class="bande" id="faq" aria-labelledby="titre-faq">
+    <div class="in">
+      <div class="tete">
+        <span class="exemple">Réponses à faire valider par l'équipe</span>
+        <p class="surtitre">Questions fréquentes</p>
+        <h2 class="h2" id="titre-faq">Ce que les DRH nous demandent</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Combien coûte un accompagnement ?</summary><p>Le prix dépend du format (individuel ou collectif) et du nombre de personnes. Il comprend toujours l'accompagnement mené en parallèle : vous ne payez pas de supplément pour le talent accompagné à l'extérieur. Vous recevez un devis détaillé après un premier échange.</p></details>
+        <details><summary>Combien de temps dure un coaching ?</summary><p>Un coaching Executive compte 8 séances de 1h30, en général sur 4 à 6 mois, encadrées par une réunion tripartite d'ouverture et de clôture. L'accompagnement en parallèle compte 3 séances d'1h sur la même période.</p></details>
+        <details><summary>Qui choisit le talent accompagné en parallèle ?</summary><p>Nous le rencontrons grâce à nos associations partenaires (Article 1, Positiv, Avarap, Capital Filles) : un jeune talent issu d'un milieu défavorisé ou un senior en reconversion. Vous pouvez nous dire si vous avez une préférence.</p></details>
+        <details><summary>Les séances sont-elles confidentielles ?</summary><p>Oui. Le contenu des séances reste entre le coach et la personne accompagnée. Ce qui est partagé avec l'entreprise est décidé ensemble, lors des réunions tripartites d'ouverture et de clôture.</p></details>
+        <details><summary>Comment se passent les réunions tripartites ?</summary><p>Elles réunissent la personne coachée, son manager ou son DRH et le coach. La première fixe les objectifs de l'accompagnement, la dernière fait le bilan du chemin parcouru.</p></details>
+        <details><summary>Peut-on communiquer sur l'accompagnement en parallèle ?</summary><p>Oui, si la personne accompagnée est d'accord. C'est un bon support pour votre politique RSE et votre marque employeur, en interne comme en externe.</p></details>
+        <details><summary>Les séances ont-elles lieu en présentiel ou à distance ?</summary><p>Les deux sont possibles, selon vos préférences et l'agenda de la personne accompagnée.</p></details>
+      </div>
+    </div>
+  </section>
+
   <!-- Devis -->
   <section class="bande sombre" id="devis" aria-labelledby="titre-devis">
     <div class="in">
+      <figure class="groupe">
+        <div class="photo"><img src="img/equipe.jpg" alt="Jean-Mi, Marine, Nathalie, Nicolas et Virginie, l'équipe d'Impact Parallèle" width="1344" height="941" loading="lazy"></div>
+        <figcaption><span class="surtitre">L'équipe qui vous accompagne</span><span>Jean-Mi, Marine, Nathalie, Nicolas et Virginie</span></figcaption>
+      </figure>
       <div class="devis">
         <aside>
           <p class="surtitre">Demande de devis</p>
@@ -528,6 +694,10 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
           <div class="rappel">
             <span class="avatars" aria-hidden="true"><img src="img/nathalie.jpg" alt=""><img src="img/jeanmi.jpg" alt=""><img src="img/marine.jpg" alt=""><img src="img/nicolas.jpg" alt=""><img src="img/virginie.jpg" alt=""></span>
             <p>L'un de nous vous rappelle personnellement.</p>
+          </div>
+          <div class="appel">
+            <p>Vous préférez en parler de vive voix ? Réservez 30 minutes avec l'un de nous, sans engagement.</p>
+            <button class="bouton b-cuivre" type="button" data-agenda style="justify-self:start">Réserver un appel découverte</button>
           </div>
           <ol class="etapes">
             <li>Vous décrivez la situation de la personne ou de l'équipe à accompagner.</li>
@@ -600,88 +770,49 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
   </section>
 </main>
 
-<!-- Charte graphique -->
-<main id="vue-charte" hidden>
-  <section class="bande sombre" aria-labelledby="titre-charte">
-    <div class="in">
-      <p class="surtitre">Identité visuelle</p>
-      <h1 id="titre-charte" style="font-size:clamp(40px,6vw,72px);font-style:italic">Charte graphique</h1>
-      <p class="chapo">Les règles pour que chaque support (site, présentation, réseaux sociaux, documents) parle d'une seule voix.</p>
-    </div>
-  </section>
-  <section class="bande" aria-labelledby="titre-logo">
-    <div class="in">
-      <div class="tete"><p class="surtitre">1 · Le logo</p><h2 class="h2" id="titre-logo">Deux trajectoires parallèles sous un même nom</h2>
-      <p class="chapo">« IMPACT » en capitales à empattements fins, deux lignes ondulées qui avancent ensemble (le coaching dans l'entreprise et celui mené en parallèle), puis « PARALLÈLE » en capitales espacées.</p></div>
-      <div class="logos">
-        <figure style="background:var(--creme)"><img src="logo.svg" alt="Logo Impact Parallèle sur fond clair" width="818" height="350"><figcaption style="color:var(--gris)">Sur fond clair : IMPACT vert canard, lignes et PARALLÈLE cuivre</figcaption></figure>
-        <figure style="background:var(--canard);border-color:var(--canard)"><img src="logo-blanc.svg" alt="Logo Impact Parallèle sur fond vert canard" width="818" height="350"><figcaption style="color:var(--sable)">Sur fond foncé : IMPACT crème, lignes et PARALLÈLE cuivre clair</figcaption></figure>
-      </div>
-      <div class="regles">
-        <div class="regle"><h3>Espace</h3><p>Laisser autour du logo une marge au moins égale à la hauteur du « I ».</p></div>
-        <div class="regle"><h3>Taille minimale</h3><p>2,5 cm de large à l'impression, 100 pixels à l'écran, pour que « PARALLÈLE » reste lisible.</p></div>
-        <div class="regle"><h3>À éviter</h3><p>Ne pas déformer, ne pas changer les couleurs, ne pas poser sur une photo chargée.</p></div>
+<dialog id="fiche" aria-labelledby="fiche-nom">
+  <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  <div class="fiche">
+    <div class="photo"><img id="fiche-photo" src="" alt=""></div>
+    <div class="corps">
+      <span class="exemple">Fiche d'exemple, à compléter par le coach</span>
+      <div><h3 id="fiche-nom"></h3><p class="role" id="fiche-role"></p></div>
+      <blockquote id="fiche-citation"></blockquote>
+      <div><p class="surtitre" style="margin-bottom:10px">Sujets de prédilection</p><div class="puces" id="fiche-sujets"></div></div>
+      <p id="fiche-parcours"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button class="bouton b-cuivre" type="button" id="fiche-appel">Réserver un appel</button>
+        <a class="bouton b-ligne" href="https://www.linkedin.com/" target="_blank" rel="noopener" style="color:var(--canard)">Profil LinkedIn ↗</a>
       </div>
     </div>
-  </section>
-  <section class="bande sable" aria-labelledby="titre-palette">
-    <div class="in">
-      <div class="tete"><p class="surtitre">2 · Les couleurs</p><h2 class="h2" id="titre-palette">Une couleur dominante, un accent</h2>
-      <p class="chapo">Le vert canard domine (fonds, titres), le cuivre sert d'accent (chiffres clés, boutons, lignes). Le crème et le sable donnent de l'air.</p></div>
-      <div class="palette" id="palette"></div>
-    </div>
-  </section>
-  <section class="bande" aria-labelledby="titre-typo">
-    <div class="in">
-      <div class="tete"><p class="surtitre">3 · La typographie</p><h2 class="h2" id="titre-typo">Une élégante, une lisible</h2></div>
-      <div class="types">
-        <div class="type"><span class="ex1">Changer d'angle</span><b>Titres : Didot (logo) · Bodoni Moda (site)</b><p>Capitales ou phrases courtes, jamais en gras. L'italique pour les phrases signature. Dans PowerPoint : Georgia si Didot n'est pas installée.</p></div>
-        <div class="type"><span class="ex2">Parallèle</span><b>Texte : Avenir Next · Jost (site)</b><p>Pour le texte courant et les petites étiquettes en capitales espacées. Dans PowerPoint : Calibri en remplacement.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="bande sable" aria-labelledby="titre-motif">
-    <div class="in">
-      <div class="tete"><p class="surtitre">4 · Le motif, les images, le ton</p><h2 class="h2" id="titre-motif">Des visages, et deux lignes qui avancent ensemble</h2></div>
-      <svg class="lignes" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" style="max-width:640px">
-        <path d="M4,64 C300,98 560,8 996,26" stroke="#B8693D"/>
-        <path d="M4,86 C300,120 560,30 996,48" stroke="#B8693D" opacity=".5"/>
-      </svg>
-      <div class="regles">
-        <div class="regle"><h3>Le parallélisme</h3><p>Dès que c'est possible, montrer deux choses côte à côte : l'entreprise à gauche, le talent en parallèle à droite, reliés par les deux lignes cuivre.</p></div>
-        <div class="regle"><h3>Les images</h3><p>Toujours des personnes : nos portraits, des scènes d'échange en tête-à-tête, des visages de talents. Lumière naturelle, ambiance calme.</p></div>
-        <div class="regle"><h3>Le ton</h3><p>Vouvoiement, phrases courtes, des faits sourcés. On parle de sens et d'impact sans grands mots.</p></div>
-      </div>
-    </div>
-  </section>
-</main>
+  </div>
+</dialog>
+
+<dialog id="agenda" aria-labelledby="agenda-titre">
+  <div class="agenda">
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+    <span class="exemple">Démonstration : l'agenda réel (Calendly) sera branché ici</span>
+    <h3 id="agenda-titre">Réserver un appel découverte</h3>
+    <p style="color:var(--gris)">30 minutes au téléphone ou en visio, pour parler de votre besoin. Sans engagement.</p>
+    <div><p class="surtitre" style="margin-bottom:10px">Avec qui ?</p><div class="choix-coach" id="choix-coach"></div></div>
+    <div><p class="surtitre" style="margin-bottom:10px">Quand ?</p><div class="jours" id="jours"></div></div>
+    <p class="confirmation" id="agenda-ok" hidden></p>
+  </div>
+</dialog>
 
 <footer class="pied">
   <div class="in">
     <img src="logo-blanc.svg" alt="Impact Parallèle" width="150" height="64">
-    <p>Coaching Executive à impact positif · 5 coachs certifiés HEC Paris<br><a href="#charte">Charte graphique</a> · <a href="#accueil" data-ancre="devis">Demander un devis</a><br><span style="font-size:12.5px;opacity:.75">Photos d'illustration : Unsplash</span></p>
+    <p>Coaching Executive à impact positif · 5 coachs certifiés HEC Paris<br><a href="#accueil" data-ancre="devis">Demander un devis</a><br><span style="font-size:12.5px;opacity:.75">Photos d'illustration : Unsplash</span></p>
   </div>
 </footer>
 
 <script>
 (() => {
-  // Vues : accueil (par défaut) et #charte
-  const vues = { accueil: document.getElementById("vue-accueil"), charte: document.getElementById("vue-charte") };
-  function afficher() {
-    const nom = location.hash === "#charte" ? "charte" : "accueil";
-    vues.accueil.hidden = nom !== "accueil";
-    vues.charte.hidden = nom !== "charte";
-    document.querySelectorAll("[data-lien]").forEach(a => a.toggleAttribute("aria-current", a.dataset.lien === nom));
-    if (nom === "charte") window.scrollTo(0, 0);
-  }
-  window.addEventListener("hashchange", afficher);
-  afficher();
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-ancre]");
     if (!a) return;
     e.preventDefault();
-    if (location.hash === "#charte") history.pushState(null, "", location.pathname);
-    afficher();
     const lisse = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() => document.getElementById(a.dataset.ancre)?.scrollIntoView({ behavior: lisse ? "smooth" : "auto", block: "start" }));
   });
@@ -699,26 +830,6 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
   points("rail-a", 8);
   points("rail-b", 3);
 
-  // Palette
-  const teintes = [
-    ["Vert canard", "#14363A", "Couleur principale : fonds forts, titres, logo"],
-    ["Cuivre", "#B8693D", "Accent sur fond clair : chiffres, boutons, lignes"],
-    ["Cuivre clair", "#D9935F", "Accent sur fond vert canard"],
-    ["Crème", "#F6F1EA", "Fond clair principal"],
-    ["Sable", "#E9DFD3", "Fonds secondaires, séparations"],
-    ["Encre", "#1E2B2D", "Texte courant"],
-  ];
-  const pal = document.getElementById("palette");
-  teintes.forEach(([nom, hex, usage]) => {
-    const el = document.createElement("div");
-    el.className = "teinte";
-    el.innerHTML = `<div class="echant" style="background:${hex}"></div><div><b></b><code>${hex}</code><span style="font-size:14px;color:var(--gris)"></span><button type="button">Copier ${hex}</button></div>`;
-    el.querySelector("b").textContent = nom;
-    el.querySelector("span").textContent = usage;
-    const b = el.querySelector("button");
-    b.addEventListener("click", () => copier(hex, b, "Copié"));
-    pal.appendChild(el);
-  });
   function copier(texte, bouton, ok) {
     const avant = bouton.textContent;
     const fini = () => { bouton.textContent = ok; setTimeout(() => bouton.textContent = avant, 1600); };
@@ -758,6 +869,81 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
   });
   document.getElementById("copier-recap").addEventListener("click", e => copier(document.getElementById("recap").textContent, e.currentTarget, "Copiée"));
   document.getElementById("nouvelle").addEventListener("click", () => { form.reset(); merci.hidden = true; form.hidden = false; document.getElementById("f-prenom").focus(); });
+
+  // Fiches des coachs (contenu d'exemple)
+  const COACHS = [
+    { nom: "Nathalie Filippi", photo: "img/nathalie.jpg", role: "Co-fondatrice · Managing Partner, Heddo Consulting", citation: "Un dirigeant qui retrouve du sens entraîne toute son équipe avec lui.", sujets: ["Prise de poste", "Transformation", "Sens au travail"], parcours: "Plus de 20 ans en conseil et en direction d'équipes. Certifiée Executive Coach HEC Paris, formée à l'approche systémique." },
+    { nom: "Jean-Mi Godfurnon", photo: "img/jeanmi.jpg", role: "Co-fondateur · Global Head, International Premium Brands, Nestlé Waters", citation: "Changer d'angle de vue, c'est souvent là que tout commence.", sujets: ["Leadership", "Équipes internationales", "Transition"], parcours: "Plus de 20 ans dans le marketing et le développement de marques à l'international. Certifié Executive Coach HEC Paris." },
+    { nom: "Marine Gacoin", photo: "img/marine.jpg", role: "Co-fondatrice · Directrice et consultante RH, Alternatives RH", citation: "Chaque personne a les ressources pour avancer, il faut parfois l'aider à les voir.", sujets: ["Relations, conflits", "Pression, équilibres", "Évolution de carrière"], parcours: "Une carrière dans les ressources humaines et l'accompagnement des talents. Certifiée Executive Coach HEC Paris." },
+    { nom: "Nicolas Godel", photo: "img/nicolas.jpg", role: "Co-fondateur · International Management Trainer & Executive Coach", citation: "Le leadership s'apprend, surtout quand on ose se remettre en question.", sujets: ["Leadership", "Management", "Prise de parole"], parcours: "Formateur en management à l'international depuis de nombreuses années. Certifié Executive Coach HEC Paris." },
+    { nom: "Virginie Millet", photo: "img/virginie.jpg", role: "Co-fondatrice · Dirigeante, VM Coaching & Conseil", citation: "On ne coache pas une fonction, on accompagne une personne entière.", sujets: ["Transition professionnelle", "Sens au travail", "Équilibres"], parcours: "Dirigeante de son propre cabinet de coaching et de conseil. Certifiée Executive Coach HEC Paris, formée à l'approche narrative." },
+  ];
+  const fiche = document.getElementById("fiche");
+  const agenda = document.getElementById("agenda");
+  const ouvrir = d => { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); };
+  const fermer = d => { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); };
+  document.querySelectorAll("[data-fermer]").forEach(b => b.addEventListener("click", () => fermer(b.closest("dialog"))));
+  [fiche, agenda].forEach(d => d.addEventListener("click", e => { if (e.target === d) fermer(d); }));
+  let coachChoisi = null;
+  document.querySelectorAll("[data-coach]").forEach(b => b.addEventListener("click", () => {
+    const c = COACHS[+b.dataset.coach];
+    document.getElementById("fiche-photo").src = c.photo;
+    document.getElementById("fiche-photo").alt = "Portrait de " + c.nom;
+    document.getElementById("fiche-nom").textContent = c.nom;
+    document.getElementById("fiche-role").textContent = c.role;
+    document.getElementById("fiche-citation").textContent = "« " + c.citation + " »";
+    document.getElementById("fiche-parcours").textContent = c.parcours;
+    const sj = document.getElementById("fiche-sujets"); sj.innerHTML = "";
+    c.sujets.forEach(t => { const x = document.createElement("span"); x.className = "puce"; x.textContent = t; sj.appendChild(x); });
+    document.getElementById("fiche-appel").textContent = "Réserver un appel avec " + c.nom.split(" ")[0];
+    document.getElementById("fiche-appel").onclick = () => { fermer(fiche); ouvrirAgenda(+b.dataset.coach); };
+    ouvrir(fiche);
+  }));
+
+  // Agenda de démonstration
+  const choix = document.getElementById("choix-coach");
+  COACHS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", "false"); b.dataset.i = i;
+    b.innerHTML = '<img alt=""><span></span>';
+    b.querySelector("img").src = c.photo; b.querySelector("span").textContent = c.nom.split(" ")[0];
+    b.addEventListener("click", () => choisir(i));
+    choix.appendChild(b);
+  });
+  const premier = document.createElement("button");
+  premier.type = "button"; premier.setAttribute("aria-pressed", "true"); premier.dataset.i = "-1";
+  premier.innerHTML = "<span>Le premier disponible</span>"; premier.style.paddingLeft = "14px";
+  premier.addEventListener("click", () => choisir(-1));
+  choix.prepend(premier);
+  function choisir(i) {
+    coachChoisi = i;
+    choix.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+    document.getElementById("agenda-ok").hidden = true;
+  }
+  const jours = document.getElementById("jours");
+  const creneaux = ["9h30", "11h00", "14h00", "17h30"];
+  let d = new Date(); let n = 0;
+  while (n < 5) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
+    const col = document.createElement("div"); col.className = "jour";
+    const t = document.createElement("b"); t.textContent = d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+    col.appendChild(t);
+    const label = t.textContent;
+    creneaux.filter((_, k) => (k + n) % 3 !== 0).forEach(h => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = h;
+      b.addEventListener("click", () => {
+        const ok = document.getElementById("agenda-ok");
+        const qui = coachChoisi >= 0 ? " avec " + COACHS[coachChoisi].nom : "";
+        ok.textContent = "Démonstration : vous auriez réservé le " + label + " à " + h + qui + ". Sur le vrai site, vous recevrez une invitation par email.";
+        ok.hidden = false;
+      });
+      col.appendChild(b);
+    });
+    jours.appendChild(col); n++;
+  }
+  function ouvrirAgenda(i) { choisir(i); ouvrir(agenda); }
+  document.querySelectorAll("[data-agenda]").forEach(b => b.addEventListener("click", () => ouvrirAgenda(-1)));
 })();
 </script>
 </body>
